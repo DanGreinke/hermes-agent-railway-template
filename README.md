@@ -55,6 +55,6 @@ Provider credentials, messaging channels, models, skills, profiles, and gateway 
 
 ## Upgrading Hermes
 
-Update the pinned release and digest in `Dockerfile` deliberately after reviewing the upstream [release notes](https://github.com/NousResearch/hermes-agent/releases) and validating the new image. Do not use `latest`. Because the template remains GitHub-backed, merging an upgrade to the default branch notifies existing template consumers.
+Update the pinned release and digest in `Dockerfile` deliberately after reviewing the upstream [release notes](https://github.com/NousResearch/hermes-agent/releases) and validating the new image. Do not use `latest`. Update `HERMES_VERSION` and `HERMES_RELEASE_DATE` (the release's date as `YYYY.M.D`) with it: upstream images report a stale hard-coded release date, which the Dockerfile overrides, and the build fails if `HERMES_VERSION` does not match the image. Because the template remains GitHub-backed, merging an upgrade to the default branch notifies existing template consumers.
 
 See the official [Hermes Docker documentation](https://hermes-agent.nousresearch.com/docs/user-guide/docker) for image behavior and configuration details.
